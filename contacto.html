@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto | VíaSegura Colombia</title>
+<meta name="description" content="Ponte en contacto con JORGE LUIS SANTAMARIA MORENO, responsable de la guía educativa gratuita VíaSegura Colombia.">
+<meta name="keywords" content="contacto, seguridad vial, educación vial, Colombia, VíaSegura Colombia">
+<meta name="author" content="JORGE LUIS SANTAMARIA MORENO — VíaSegura Colombia">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b3320">
+<link rel="canonical" href="https://green-tree-097044810.3.azurestaticapps.net/contacto.html">
+<link rel="icon" href="https://green-tree-097044810.3.azurestaticapps.net/img/favicon.ico" type="image/x-icon">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root{
+  --verde-900:#0b3320; --verde-800:#145a32; --verde-700:#1e8449;
+  --verde-600:#239b56; --verde-500:#27ae60; --verde-400:#2ecc71;
+  --verde-300:#58d68d; --verde-200:#a9dfbf; --verde-100:#d5f5e3;
+  --verde-50:#eafaf1; --blanco:#ffffff; --texto:#1a2b21;
+  --texto-suave:#5a6b61; --borde:#d6ecdf;
+  --sombra:0 4px 20px rgba(11,51,32,0.07);
+  --sombra-hover:0 12px 40px rgba(11,51,32,0.14);
+  --radio:16px; --radio-sm:10px; --max:1140px; --trans:0.3s ease;
+  --fuente:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+html, body{ scroll-behavior:smooth; }
+body{ font-family:var(--fuente); color:var(--texto); background:var(--blanco);
+  line-height:1.75; font-size:16px; -webkit-font-smoothing:antialiased; }
+.contenedor{ width:100%; max-width:var(--max); margin:0 auto; padding:0 24px; }
+
+.cabecera{ position:sticky; top:0; background:rgba(255,255,255,0.97);
+  backdrop-filter:blur(12px); border-bottom:1px solid var(--borde); z-index:1000; }
+.barra-nav{ display:flex; align-items:center; justify-content:space-between;
+  padding:13px 24px; max-width:var(--max); margin:0 auto; flex-wrap:wrap; gap:12px; }
+.logo{ display:flex; align-items:center; gap:10px; font-weight:800;
+  font-size:1.15rem; color:var(--verde-900); text-decoration:none; }
+.logo-icono{ width:40px; height:40px; background:var(--verde-600);
+  color:#fff; border-radius:11px; display:grid; place-items:center; font-size:1.1rem; }
+.menu{ display:flex; gap:4px; list-style:none; align-items:center; flex-wrap:wrap; }
+.menu a{ color:var(--texto); padding:8px 14px; border-radius:var(--radio-sm);
+  font-size:0.88rem; font-weight:600; transition:all var(--trans); text-decoration:none; }
+.menu a:hover{ background:var(--verde-50); color:var(--verde-700); }
+.menu a.activo{ color:var(--verde-700); }
+
+.franja-valores{ background:var(--verde-600); color:#fff; padding:9px 16px;
+  text-align:center; font-weight:700; font-size:0.82rem; }
+
+.pagina-cabecera{ background:linear-gradient(135deg, var(--verde-900) 0%, var(--verde-700) 60%, var(--verde-500) 100%);
+  color:#fff; padding:72px 0 60px; text-align:center; position:relative; overflow:hidden; }
+.pagina-cabecera::after{ content:''; position:absolute; bottom:-2px; left:0; right:0;
+  height:60px; background:var(--blanco); clip-path:ellipse(72% 100% at 50% 100%); }
+.pagina-cabecera .contenedor{ position:relative; z-index:2; }
+.pagina-cabecera h1{ color:#fff; margin-bottom:14px; font-size:clamp(2rem,4.5vw,3rem); font-weight:800; }
+.pagina-cabecera p{ font-size:1.08rem; max-width:680px; margin:0 auto; color:rgba(255,255,255,0.9); }
+
+.seccion{ padding:72px 0; }
+.etiqueta-seccion{ display:inline-block; background:var(--verde-100); color:var(--verde-800);
+  font-weight:700; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase;
+  padding:6px 16px; border-radius:50px; margin-bottom:14px; border:1px solid var(--verde-200); }
+h2{ font-size:clamp(1.5rem,3vw,2.1rem); font-weight:700; color:var(--verde-900); margin-bottom:14px; }
+h3{ font-size:1.18rem; font-weight:700; color:var(--verde-800); margin:0 0 8px; }
+p{ margin:0 0 1rem; color:var(--texto); }
+
+.rejilla-2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:22px; }
+.tarjeta{ background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio);
+  padding:30px 26px; box-shadow:var(--sombra); transition:all var(--trans); }
+.tarjeta:hover{ transform:translateY(-4px); box-shadow:var(--sombra-hover); border-color:var(--verde-300); }
+.tarjeta .icono{ font-size:2rem; margin-bottom:12px; display:block; }
+
+.boton{ display:inline-block; padding:12px 28px; border-radius:50px;
+  font-weight:700; font-size:0.94rem; border:none; cursor:pointer;
+  transition:all var(--trans); text-decoration:none; font-family:var(--fuente); }
+.boton:hover{ transform:translateY(-2px); text-decoration:none; }
+.boton.primario{ background:var(--verde-400); color:var(--verde-900);
+  box-shadow:0 6px 22px rgba(46,204,113,0.3); }
+.boton.primario:hover{ background:var(--verde-300); }
+
+.aviso{ border-radius:var(--radio); padding:22px 28px; border-left:5px solid var(--verde-800);
+  background:var(--verde-50); margin-top:28px; }
+
+.pie{ background:var(--verde-900); color:rgba(255,255,255,0.88); padding:56px 0 26px;
+  border-top:1px solid rgba(255,255,255,0.1); }
+.pie a{ color:var(--verde-200); transition:opacity var(--trans); text-decoration:none; }
+.pie a:hover{ color:#fff; }
+.pie-rejilla{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:30px; margin-bottom:30px; }
+.pie h4{ color:#fff; margin-bottom:12px; }
+.pie p{ color:rgba(255,255,255,0.72); font-size:0.92rem; }
+.pie ul{ list-style:none; padding:0; margin:0; }
+.pie ul li{ margin-bottom:6px; font-size:0.9rem; }
+.pie-legal{ border-top:1px solid rgba(255,255,255,0.12); padding-top:22px;
+  font-size:0.83rem; text-align:center; color:rgba(255,255,255,0.65); }
+.pie-legal a{ color:rgba(255,255,255,0.85); margin:0 7px; }
+.pie-legal a:hover{ color:#fff; }
+
+@media (max-width:700px){
+  .seccion{ padding:52px 0; }
+  .menu a{ padding:6px 10px; font-size:0.82rem; }
+}
+@media (max-width:480px){ .rejilla-2{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <nav class="barra-nav" aria-label="Navegación principal">
+    <a href="https://green-tree-097044810.3.azurestaticapps.net/index.html" class="logo">
+      <span class="logo-icono">🛣️</span>
+      <span>VíaSegura Colombia</span>
+    </a>
+    <ul class="menu">
+      <li><a href="https://green-tree-097044810.3.azurestaticapps.net/index.html">Inicio</a></li>
+      <li><a href="https://green-tree-097044810.3.azurestaticapps.net/#seguridad">Seguridad</a></li>
+      <li><a href="https://green-tree-097044810.3.azurestaticapps.net/#movilidad">Movilidad</a></li>
+      <li><a href="https://green-tree-097044810.3.azurestaticapps.net/#transporte">Transporte</a></li>
+      <li><a href="https://green-tree-097044810.3.azurestaticapps.net/#glosario">Glosario</a></li>
+      <li><a href="https://green-tree-097044810.3.azurestaticapps.net/#faq">Preguntas</a></li>
+      <li><a href="https://green-tree-097044810.3.azurestaticapps.net/contacto.html" class="activo">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="franja-valores">🛣️ Guía educativa gratuita · Seguridad vial en Colombia · Sin pagos · Sin donaciones</div>
+
+<main>
+  <section class="pagina-cabecera">
+    <div class="contenedor">
+      <h1>Contacto</h1>
+      <p>Escríbenos para compartir sugerencias educativas, comentarios sobre la guía o consultas relacionadas con <strong>VíaSegura Colombia</strong>.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <span class="etiqueta-seccion">Canal directo</span>
+      <h2>Información del responsable</h2>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <span class="icono">📧</span>
+          <h3>Correo electrónico</h3>
+          <p>Responsable: <strong>JORGE LUIS SANTAMARIA MORENO</strong> (Colombia)</p>
+          <p><a href="mailto:marinoharold68@gmail.com">marinoharold68@gmail.com</a></p>
+          <a href="mailto:marinoharold68@gmail.com?subject=Consulta%20V%C3%ADaSegura%20Colombia" class="boton primario" style="margin-top:8px;">Enviar correo</a>
+        </div>
+        <div class="tarjeta">
+          <span class="icono">🚨</span>
+          <h3>Emergencias en la vía (123)</h3>
+          <p>Este sitio web es de carácter <strong>educativo y orientativo</strong>; no atiende emergencias viales ni realiza trámites de tránsito.</p>
+          <p>En caso de emergencia o siniestro vial en Colombia, marca de inmediato el <strong>123</strong>.</p>
+        </div>
+      </div>
+
+      <div class="aviso">
+        <h3>📌 Sin formularios de recolección de datos</h3>
+        <p style="margin:0;">VíaSegura Colombia no dispone de formularios web de registro ni almacena datos personales de visitantes. Si decides escribir al correo indicado, tu mensaje se envía directamente desde tu proveedor de correo electrónico.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-rejilla">
+      <div><h4>🛣️ VíaSegura Colombia</h4><p>Guía educativa y gratuita sobre seguridad vial, movilidad y transporte público en Colombia.</p></div>
+      <div><h4>Temas principales</h4><ul><li><a href="https://green-tree-097044810.3.azurestaticapps.net/#seguridad">Seguridad vial</a></li><li><a href="https://green-tree-097044810.3.azurestaticapps.net/#movilidad">Movilidad vial</a></li><li><a href="https://green-tree-097044810.3.azurestaticapps.net/#transporte">Transporte público</a></li><li><a href="https://green-tree-097044810.3.azurestaticapps.net/#glosario">Glosario</a></li></ul></div>
+      <div><h4>Información legal</h4><ul><li><a href="https://green-tree-097044810.3.azurestaticapps.net/privacidad.html">Política de Privacidad</a></li><li><a href="https://green-tree-097044810.3.azurestaticapps.net/politicas-cookies.html">Política de Cookies</a></li><li><a href="https://green-tree-097044810.3.azurestaticapps.net/contacto.html">Contacto</a></li></ul></div>
+      <div><h4>Responsable y contacto</h4><ul><li>👤 JORGE LUIS SANTAMARIA MORENO</li><li>📧 <a href="mailto:marinoharold68@gmail.com">marinoharold68@gmail.com</a></li><li>🇨🇴 Colombia · Emergencias: 123</li><li><a href="https://green-tree-097044810.3.azurestaticapps.net/contacto.html">Página de contacto</a></li></ul></div>
+    </div>
+    <div class="pie-legal">
+      <p>© 2026 VíaSegura Colombia — Responsable: JORGE LUIS SANTAMARIA MORENO. Todos los derechos reservados.</p>
+      <p><a href="https://green-tree-097044810.3.azurestaticapps.net/privacidad.html">Privacidad</a> · <a href="https://green-tree-097044810.3.azurestaticapps.net/politicas-cookies.html">Cookies</a> · <a href="https://green-tree-097044810.3.azurestaticapps.net/contacto.html">Contacto</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
