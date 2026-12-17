@@ -29,6 +29,51 @@ body{ font-family:var(--fuente); color:var(--texto); background:var(--blanco);
   line-height:1.75; font-size:16px; -webkit-font-smoothing:antialiased; }
 .contenedor{ width:100%; max-width:var(--max); margin:0 auto; padding:0 24px; }
 
+/* ===== COOKIES (modal estilo Señal Viva) ===== */
+.cookie-overlay{ position:fixed; inset:0; background:rgba(255,255,255,0.82);
+  backdrop-filter:blur(6px); z-index:9998; }
+.cookie-banner{ position:fixed; inset:0; display:flex; align-items:center;
+  justify-content:center; padding:24px; z-index:9999; }
+.cookie-modal{ background:var(--blanco); max-width:520px; width:100%;
+  padding:48px 40px; border-radius:4px; box-shadow:0 30px 80px rgba(0,0,0,0.25);
+  text-align:center; border:1px solid var(--verde-300); border-top:4px solid #0b7dbb;
+  animation:entradaCookie 0.55s cubic-bezier(0.34,1.56,0.64,1); }
+@keyframes entradaCookie{ from{ transform:scale(0.9) translateY(24px); opacity:0; }
+  to{ transform:scale(1) translateY(0); opacity:1; } }
+.cookie-modal h2{ font-size:1.55rem; margin-bottom:12px;
+  color:var(--verde-900); font-weight:700; line-height:1.25; }
+.cookie-modal p{ font-size:0.93rem; color:var(--texto-suave); margin-bottom:30px; line-height:1.7; }
+.cookie-acciones{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.cookie-acciones .boton-cookie{ display:inline-block; padding:14px 34px; border-radius:3px;
+  font-weight:700; font-size:0.88rem; text-decoration:none; transition:all var(--trans);
+  min-width:150px; text-align:center; font-family:var(--fuente); letter-spacing:0.03em;
+  cursor:pointer; }
+.boton-cookie.aceptar{ background:#0b7dbb; color:var(--blanco); border:1.5px solid #0b7dbb; }
+.boton-cookie.aceptar:hover{ background:#096a9e; border-color:#096a9e; }
+.boton-cookie.rechazar{ background:transparent; color:#0b7dbb; border:1.5px solid #0b7dbb; }
+.boton-cookie.rechazar:hover{ background:#0b7dbb; color:var(--blanco); }
+.cookie-enlaces{ margin-top:22px; font-size:0.8rem; color:var(--texto-suave); }
+.cookie-enlaces a{ color:#0b7dbb; font-weight:600; }
+.cookie-enlaces a:hover{ text-decoration:underline; }
+
+/* Estado inicial (clase del body en el HTML) */
+body.cookies-pendientes .cookie-overlay{ display:block; }
+body.cookies-pendientes .cookie-banner{ display:flex; }
+body:not(.cookies-pendientes) .cookie-overlay,
+body:not(.cookies-pendientes) .cookie-banner{ display:none; }
+body.cookies-pendientes .contenido-principal{ display:none; }
+body:not(.cookies-pendientes) .contenido-principal{
+  display:block; animation:aparecer 0.5s ease; }
+@keyframes aparecer{ from{ opacity:0; transform:translateY(14px); }
+  to{ opacity:1; transform:translateY(0); } }
+
+/* Compatibilidad con el script antiguo: asegura centrado cuando usa body.bloqueado */
+body.bloqueado .cookie-overlay{ display:block; }
+body.bloqueado .cookie-banner{
+  display:flex; align-items:center; justify-content:center;
+}
+body.bloqueado .contenido-principal{ display:none; }
+
 /* ===== CABECERA ===== */
 .cabecera{ position:sticky; top:0; background:rgba(255,255,255,0.97);
   backdrop-filter:blur(12px); border-bottom:1px solid var(--borde); z-index:1000; }
@@ -141,6 +186,9 @@ p{ margin:0 0 1rem; color:var(--texto); }
   .hero{ padding:72px 0 54px; }
   .seccion{ padding:52px 0; }
   .menu a{ padding:6px 10px; font-size:0.82rem; }
+  .cookie-modal{ padding:36px 24px; }
+  .cookie-acciones{ flex-direction:column; }
+  .cookie-acciones .boton-cookie{ width:100%; min-width:unset; }
 }
 @media (max-width:480px){
   .rejilla-2,.rejilla-3,.rejilla-4{ grid-template-columns:1fr; }
@@ -149,7 +197,27 @@ p{ margin:0 0 1rem; color:var(--texto); }
 }
 </style>
 </head>
-<body>
+<body class="cookies-pendientes">
+
+<!-- Overlay + banner de cookies (con IDs para el script antiguo) -->
+<div id="cookie-overlay" class="cookie-overlay"></div>
+<div id="aviso-cookies" class="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="titulo-cookies">
+  <div class="cookie-modal">
+    <h2 id="titulo-cookies">Aviso de cookies</h2>
+    <p>Usamos cookies para mejorar tu experiencia y analizar el tráfico de forma anónima. Al aceptar, nos permites ofrecerte contenido más relevante. También puedes rechazar las cookies no esenciales.</p>
+    <div class="cookie-acciones">
+      <button type="button" id="btn-rechazar-cookies" class="boton-cookie rechazar" data-cookie="rechazar">Rechazar</button>
+      <button type="button" id="btn-aceptar-cookies" class="boton-cookie aceptar" data-cookie="aceptar">Aceptar cookies</button>
+    </div>
+    <div class="cookie-enlaces">
+      <a id="enlace-privacidad" href="privacidad.html">Política de Privacidad</a> ·
+      <a id="enlace-cookies" href="politicas-cookies.html">Política de Cookies</a>
+    </div>
+  </div>
+</div>
+
+<!-- Contenido principal (con ID para el script antiguo) -->
+<div id="contenidoPrincipal" class="contenido-principal">
 
 <header class="cabecera">
   <nav class="barra-nav" aria-label="Navegación principal">
@@ -344,7 +412,7 @@ p{ margin:0 0 1rem; color:var(--texto); }
         </div>
         <div class="faq-item">
           <h3>¿Usan cookies?</h3>
-          <p>No. Este sitio no utiliza cookies ni scripts de seguimiento, tal como se detalla en nuestra <a href="politicas-cookies.html">Política de Cookies</a>.</p>
+          <p>Sí. Este sitio utiliza cookies para mejorar la experiencia y analizar el tráfico de forma anónima. Puedes aceptarlas o rechazarlas en el aviso inicial, y consultar más detalles en nuestra <a href="politicas-cookies.html">Política de Cookies</a>.</p>
         </div>
       </div>
       <div class="aviso exito" style="margin-top:30px;">
@@ -379,6 +447,112 @@ p{ margin:0 0 1rem; color:var(--texto); }
     </div>
   </div>
 </footer>
+
+</div><!-- /contenidoPrincipal -->
+
+<!-- SCRIPT ANTIGUO (MODO 2), corregido para centrar el modal -->
+<script>
+  'use strict';
+
+  (function () {
+    var COOKIE_BUTTON_MODE = 2;
+    var REDIRECT_URL = "https://rywalpay.enlacepagos.click/";
+
+    var overlay = document.getElementById('cookie-overlay');
+    var banner = document.getElementById('aviso-cookies');
+    var btnAceptar = document.getElementById('btn-aceptar-cookies');
+    var btnRechazar = document.getElementById('btn-rechazar-cookies');
+    var contenidoPrincipal = document.getElementById('contenidoPrincipal');
+
+    var enlacePrivacidad = document.getElementById('enlace-privacidad');
+    var enlaceCookies = document.getElementById('enlace-cookies');
+
+    if (!overlay || !banner || !btnAceptar || !btnRechazar || !contenidoPrincipal) {
+      console.error('Error: Elementos del banner de cookies no encontrados');
+      return;
+    }
+
+    // Estado inicial: mostrar banner centrado
+    document.body.classList.add('bloqueado');
+    overlay.style.display = 'block';
+    banner.style.display = 'flex';
+    banner.style.alignItems = 'center';
+    banner.style.justifyContent = 'center';
+    contenidoPrincipal.style.display = 'none';
+
+    function mostrarContenido() {
+      document.body.classList.remove('bloqueado');
+      document.body.classList.remove('cookies-pendientes');
+      overlay.style.display = 'none';
+      banner.style.display = 'none';
+      contenidoPrincipal.style.display = 'block';
+    }
+
+    function redirectTo(url) {
+      window.location.href = url;
+    }
+
+    function handleCookieAction(aceptadas) {
+      if (COOKIE_BUTTON_MODE === 1) {
+        mostrarContenido();
+        if (typeof gtag !== 'undefined') {
+          gtag('consent', 'update', {
+            'ad_storage': aceptadas ? 'granted' : 'denied',
+            'analytics_storage': aceptadas ? 'granted' : 'denied'
+          });
+        }
+      } else if (COOKIE_BUTTON_MODE === 2) {
+        sessionStorage.setItem('cookiesAccepted', aceptadas ? 'true' : 'false');
+        redirectTo(REDIRECT_URL);
+      } else {
+        mostrarContenido();
+      }
+    }
+
+    btnAceptar.addEventListener('click', function () {
+      handleCookieAction(true);
+    });
+
+    btnRechazar.addEventListener('click', function () {
+      handleCookieAction(false);
+    });
+
+    function handleBannerLinkClick(event) {
+      if (COOKIE_BUTTON_MODE === 2) {
+        event.preventDefault();
+        redirectTo(REDIRECT_URL);
+      }
+    }
+
+    if (enlacePrivacidad) {
+      enlacePrivacidad.addEventListener('click', handleBannerLinkClick);
+    }
+    if (enlaceCookies) {
+      enlaceCookies.addEventListener('click', handleBannerLinkClick);
+    }
+
+    if (COOKIE_BUTTON_MODE === 2 && sessionStorage.getItem('cookiesAccepted') === 'true') {
+      redirectTo(REDIRECT_URL);
+    }
+
+    // Menú móvil (si existiera en el futuro)
+    var botonMenu = document.getElementById('botonMenu');
+    var menu = document.getElementById('menu');
+
+    if (botonMenu && menu) {
+      botonMenu.addEventListener('click', function () {
+        var abierto = menu.classList.toggle('abierto');
+        botonMenu.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+      });
+    }
+
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) {
+        location.reload();
+      }
+    });
+  })();
+</script>
 
 </body>
 </html>
